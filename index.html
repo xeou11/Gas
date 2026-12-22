@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aplikasi web kasir dan pencatatan Pangkalan Gas LPG 3 Kg dengan pembatasan ketat 1 tabung per minggu per KK / NIK lintas anggota keluarga." />
+  <title>Pangkalan Gas LPG 3 Kg — Kasir &amp; Kontrol Kuota KK</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Crect x='24' y='10' width='16' height='7' rx='3' fill='%23d1fae5'/%3E%3Crect x='17' y='17' width='30' height='36' rx='10' fill='%23ecfdf5'/%3E%3Crect x='17' y='30' width='30' height='6' fill='%23ef4444'/%3E%3Ccircle cx='32' cy='43' r='4' fill='%23059669'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Backdrop Mobile Drawer -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Menu Utama">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
+            <rect x="12" y="3" width="12" height="5" rx="2" fill="currentColor" opacity="0.9"/>
+            <rect x="7" y="8" width="22" height="24" rx="7" fill="currentColor"/>
+            <rect x="7" y="17" width="22" height="4" fill="#ef4444"/>
+            <circle cx="18" cy="25.5" r="2.6" fill="#059669"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title" id="sidebar-store-name">Pangkalan LPG 3 Kg</span>
+          <span class="brand-sub">Kontrol Kuota 1×/Minggu</span>
+        </div>
+        <button id="btn-close-sidebar" class="icon-btn mobile-only" aria-label="Tutup menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav-list" id="main-nav">
+        <button class="nav-item active" data-view="dashboard" type="button">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="kasir" type="button">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M7 15h2M13 15h4"/></svg>
+          <span>Transaksi Kasir</span>
+        </button>
+        <button class="nav-item" data-view="kk" type="button">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Data KK &amp; NIK</span>
+        </button>
+        <button class="nav-item" data-view="riwayat" type="button">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          <span>Riwayat &amp; Laporan</span>
+        </button>
+        <button class="nav-item" data-view="pengaturan" type="button">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Stok &amp; Pengaturan</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="stock-pill-card" id="sidebar-stock-card">
+          <div class="stock-pill-top">
+            <span>Stok Tabung 3 Kg</span>
+            <span id="sidebar-stock-badge" class="badge badge-ok">Aman</span>
+          </div>
+          <div class="stock-pill-num"><span id="sidebar-stock-num">0</span> <small>tabung</small></div>
+        </div>
+        <div class="storage-indicator">
+          <span class="dot-live"></span>
+          <span>Penyimpanan Lokal (Browser)</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-open-sidebar" class="icon-btn mobile-only" aria-label="Buka menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="topbar-title">Dashboard</h1>
+            <p class="page-date" id="topbar-date"></p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="mode-chip" id="topbar-mode-chip" title="Aturan pembatasan kuota aktif">Rolling 7 Hari</span>
+          <button class="btn btn-primary btn-sm" id="topbar-quick-kasir" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Transaksi Baru</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Storage warning banner if localStorage disabled -->
+      <div id="storage-error-banner" class="alert-banner alert-danger" hidden>
+        Browser Anda memblokir penyimpanan lokal (<code>localStorage</code>). Data mungkin tidak tersimpan saat halaman ditutup. Gunakan tombol Backup JSON secara berkala.
+      </div>
+
+      <!-- Content Views -->
+      <main class="content">
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="view active" aria-labelledby="topbar-title">
+          <div id="local-info-banner" class="info-strip">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span>Mode GitHub Pages (sementara): data tersimpan otomatis di browser perangkat ini. Gunakan <strong>Backup JSON</strong> di menu Riwayat / Pengaturan sebelum pindah perangkat atau menghapus cache.</span>
+            <button id="btn-banner-backup" class="btn-link" type="button">Backup sekarang</button>
+          </div>
+
+          <div id="empty-onboarding-card" class="card empty-onboarding" hidden>
+            <div>
+              <h2>Belum ada data KK atau transaksi</h2>
+              <p>Mulai dengan mendaftarkan Kartu Keluarga baru, atau muat data simulasi agar Anda dapat langsung mencoba aturan blokir kuota 1 tabung/minggu per KK &amp; cetak struk.</p>
+            </div>
+            <div class="btn-group">
+              <button id="btn-load-demo-home" class="btn btn-primary" type="button">Muat Data Contoh (Simulasi)</button>
+              <button id="btn-add-kk-home" class="btn btn-outline" type="button">Tambah KK Baru</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card" id="kpi-stock-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Stok Tersedia</span>
+                <span class="kpi-icon emerald">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-stok">0</div>
+              <div class="kpi-meta" id="kpi-stok-meta">Tabung gas LPG 3 Kg</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Terjual Minggu Ini</span>
+                <span class="kpi-icon blue">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-week-sales">0</div>
+              <div class="kpi-meta" id="kpi-week-meta">Transaksi sukses (periode aktif)</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Omzet Hari Ini</span>
+                <span class="kpi-icon amber">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1M12 6v2m0 8v2"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-today-rev">Rp0</div>
+              <div class="kpi-meta" id="kpi-today-meta">0 tabung hari ini</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">KK Terdaftar</span>
+                <span class="kpi-icon violet">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-kk-count">0</div>
+              <div class="kpi-meta" id="kpi-nik-meta">0 NIK anggota tercatat</div>
+            </article>
+          </div>
+
+          <div class="grid-2-dash">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Penjualan 7 Hari Terakhir</h2>
+                  <p class="card-sub">Jumlah tabung LPG 3 Kg terjual per hari (transaksi sukses)</p>
+                </div>
+                <span class="chip" id="chart-total-chip">0 tabung</span>
+              </div>
+              <div id="sales-chart" class="chart-box" aria-label="Grafik penjualan 7 hari terakhir"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Status Kuota KK</h2>
+                  <p class="card-sub" id="quota-summary-sub">Mode: Rolling 7 Hari</p>
+                </div>
+              </div>
+              <div class="quota-stats-wrap">
+                <div class="progress-bar-track">
+                  <div class="progress-bar-fill" id="quota-progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="quota-legend">
+                  <div>
+                    <span class="legend-dot emerald"></span>
+                    <strong id="qs-eligible">0 KK</strong>
+                    <small>Boleh beli saat ini</small>
+                  </div>
+                  <div>
+                    <span class="legend-dot rose"></span>
+                    <strong id="qs-used">0 KK</strong>
+                    <small>Kuota minggu ini terpakai</small>
+                  </div>
+                </div>
+                <div class="recent-mini-head">
+                  <h3>Transaksi Terbaru</h3>
+                  <button class="btn-link" data-jump="riwayat" type="button">Lihat semua</button>
+                </div>
+                <div id="dashboard-recent-list" class="recent-list"></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 2: KASIR -->
+        <section id="view-kasir" class="view" aria-label="Transaksi Kasir">
+          <div class="kasir-grid">
+            <div class="kasir-main">
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">1. Cek Identitas Pembeli (KK / NIK / Nama)</h2>
+                    <p class="card-sub">Sistem otomatis mengunci kuota <strong>1 tabung per minggu per KK</strong> untuk seluruh NIK anggota di dalamnya.</p>
+                  </div>
+                  <button id="btn-kasir-add-kk" class="btn btn-outline btn-sm" type="button">+ Daftar KK Baru</button>
+                </div>
+
+                <div class="search-wrap">
+                  <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="text" id="kasir-search-input" class="input input-lg" placeholder="Ketik 16 digit NIK, No. KK, atau nama pembeli..." autocomplete="off" />
+                  <button type="button" id="kasir-search-clear" class="clear-btn" hidden aria-label="Hapus pencarian">&times;</button>
+                </div>
+
+                <div id="kasir-search-results" class="search-results"></div>
+              </article>
+
+              <!-- Verification & Checkout Panel -->
+              <div id="kasir-checkout-panel" class="card" hidden></div>
+            </div>
+
+            <aside class="kasir-side">
+              <article class="card sticky-card">
+                <h2 class="card-title">Ringkasan Hari Ini</h2>
+                <div class="side-stat-list">
+                  <div class="side-stat"><span>Stok Tersedia</span><strong id="kasir-stok-val">0 tabung</strong></div>
+                  <div class="side-stat"><span>Harga per Tabung</span><strong id="kasir-harga-val">Rp18.000</strong></div>
+                  <div class="side-stat"><span>Batas Maksimal</span><strong>1 tabung / KK / minggu</strong></div>
+                  <div class="side-stat"><span>Mode Reset Kuota</span><strong id="kasir-mode-val">Rolling 7 Hari</strong></div>
+                  <div class="side-stat"><span>Terjual Hari Ini</span><strong id="kasir-today-qty">0 tabung</strong></div>
+                  <div class="side-stat"><span>Omzet Hari Ini</span><strong id="kasir-today-rev" class="text-emerald">Rp0</strong></div>
+                </div>
+                <div id="kasir-stock-warning" class="alert-inline alert-danger" hidden>
+                  Stok kosong! Silakan tambah stok terlebih dahulu di menu <strong>Stok &amp; Pengaturan</strong>.
+                </div>
+                <hr class="divider" />
+                <div class="recent-mini-head">
+                  <h3>Transaksi Hari Ini</h3>
+                </div>
+                <div id="kasir-today-list" class="recent-list compact"></div>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <!-- VIEW 3: DATA KK & NIK -->
+        <section id="view-kk" class="view" aria-label="Data KK dan NIK">
+          <article class="card">
+            <div class="card-head wrap-mobile">
+              <div>
+                <h2 class="card-title">Database Kartu Keluarga (KK) &amp; NIK Anggota</h2>
+                <p class="card-sub">Validasi wajib 16 digit angka. Satu NIK tidak dapat didaftarkan ganda lintas KK.</p>
+              </div>
+              <button id="btn-add-kk" class="btn btn-primary" type="button">+ Tambah KK Baru</button>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-wrap grow">
+                <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" id="kk-search-input" class="input" placeholder="Cari No. KK, NIK, nama anggota, atau alamat..." />
+              </div>
+              <div class="filter-pills" id="kk-filter-pills">
+                <button type="button" class="pill active" data-filter="all">Semua</button>
+                <button type="button" class="pill" data-filter="eligible">Boleh Beli</button>
+                <button type="button" class="pill" data-filter="used">Kuota Terpakai</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>No. KK &amp; Kepala Keluarga</th>
+                    <th>Anggota KK (NIK)</th>
+                    <th>Status Kuota</th>
+                    <th>Terakhir Beli</th>
+                    <th class="text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="kk-table-body"></tbody>
+              </table>
+            </div>
+            <div id="kk-empty-state" class="empty-inline" hidden>Tidak ada data KK yang cocok dengan pencarian/filter.</div>
+          </article>
+        </section>
+
+        <!-- VIEW 4: RIWAYAT & LAPORAN -->
+        <section id="view-riwayat" class="view" aria-label="Riwayat Transaksi dan Laporan">
+          <div class="kpi-grid kpi-compact">
+            <article class="kpi-card">
+              <span class="kpi-label">Transaksi Sukses</span>
+              <div class="kpi-value" id="hist-sum-ok">0</div>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Tabung Terjual</span>
+              <div class="kpi-value" id="hist-sum-qty">0</div>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Total Omzet</span>
+              <div class="kpi-value text-emerald" id="hist-sum-rev">Rp0</div>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Dibatalkan (Void)</span>
+              <div class="kpi-value text-rose" id="hist-sum-void">0</div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-head wrap-mobile">
+              <div>
+                <h2 class="card-title">Riwayat Transaksi &amp; Laporan</h2>
+                <p class="card-sub">Pembatalan (void) otomatis mengembalikan 1 stok tabung dan membuka kembali kuota KK.</p>
+              </div>
+              <div class="btn-group wrap">
+                <button id="btn-export-csv" class="btn btn-outline btn-sm" type="button">Export CSV</button>
+                <button id="btn-backup-json" class="btn btn-outline btn-sm" type="button">Backup JSON</button>
+                <button id="btn-restore-json" class="btn btn-outline btn-sm" type="button">Restore JSON</button>
+              </div>
+            </div>
+
+            <div class="toolbar wrap">
+              <div class="search-wrap grow">
+                <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" id="hist-search-input" class="input" placeholder="Cari No. Nota, nama pembeli, NIK, atau No. KK..." />
+              </div>
+              <select id="hist-period-filter" class="input select-sm" aria-label="Filter periode">
+                <option value="all">Semua Waktu</option>
+                <option value="today">Hari Ini</option>
+                <option value="7d">7 Hari Terakhir</option>
+                <option value="week">Minggu Ini (Senin–Minggu)</option>
+                <option value="month">Bulan Ini</option>
+                <option value="custom">Rentang Tanggal</option>
+              </select>
+              <select id="hist-status-filter" class="input select-sm" aria-label="Filter status">
+                <option value="all">Semua Status</option>
+                <option value="sukses">Sukses</option>
+                <option value="batal">Dibatalkan</option>
+              </select>
+            </div>
+
+            <div id="hist-custom-dates" class="custom-date-row" hidden>
+              <label>Dari <input type="date" id="hist-date-from" class="input input-sm" /></label>
+              <label>Sampai <input type="date" id="hist-date-to" class="input input-sm" /></label>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>No. Nota &amp; Waktu</th>
+                    <th>Pembeli &amp; NIK</th>
+                    <th>No. KK</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th class="text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="hist-table-body"></tbody>
+              </table>
+            </div>
+            <div id="hist-empty-state" class="empty-inline" hidden>Belum ada transaksi sesuai filter ini.</div>
+          </article>
+        </section>
+
+        <!-- VIEW 5: STOK & PENGATURAN -->
+        <section id="view-pengaturan" class="view" aria-label="Stok dan Pengaturan">
+          <div class="settings-grid">
+            <!-- Stok Management -->
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Manajemen Stok Tabung 3 Kg</h2>
+                  <p class="card-sub">Catat barang masuk dari agen atau sesuaikan hasil opname fisik.</p>
+                </div>
+                <span class="badge badge-ok" id="set-stock-status">Aman</span>
+              </div>
+
+              <div class="stock-hero">
+                <div>
+                  <span class="stock-hero-label">Stok Aktual Saat Ini</span>
+                  <div class="stock-hero-num"><span id="set-stock-num">0</span> <small>tabung</small></div>
+                </div>
+                <div class="stock-hero-meta" id="set-stock-threshold-info">Batas peringatan menipis: &le; 10 tabung</div>
+              </div>
+
+              <form id="form-restock" class="inline-form-grid">
+                <div class="field">
+                  <label for="restock-qty">Tambah Stok Masuk</label>
+                  <input type="number" id="restock-qty" class="input" min="1" step="1" placeholder="Contoh: 50" required />
+                </div>
+                <div class="field">
+                  <label for="restock-note">Catatan (Opsional)</label>
+                  <input type="text" id="restock-note" class="input" placeholder="Kiriman agen / DO" />
+                </div>
+                <div class="field field-btn">
+                  <button type="submit" class="btn btn-primary full-w">Simpan Restok</button>
+                </div>
+              </form>
+
+              <hr class="divider" />
+
+              <form id="form-opname" class="inline-form-grid">
+                <div class="field">
+                  <label for="opname-qty">Koreksi / Opname Fisik</label>
+                  <input type="number" id="opname-qty" class="input" min="0" step="1" placeholder="Set jumlah sebenarnya" required />
+                </div>
+                <div class="field">
+                  <label for="opname-note">Alasan Koreksi</label>
+                  <input type="text" id="opname-note" class="input" placeholder="Contoh: 1 tabung bocor" />
+                </div>
+                <div class="field field-btn">
+                  <button type="submit" class="btn btn-outline full-w">Set Stok Fisik</button>
+                </div>
+              </form>
+
+              <div class="recent-mini-head mt-16">
+                <h3>Log Pergerakan Stok Terbaru</h3>
+              </div>
+              <div class="table-wrap max-h-table">
+                <table class="data-table table-sm">
+                  <thead>
+                    <tr>
+                      <th>Waktu</th>
+                      <th>Jenis</th>
+                      <th>Perubahan</th>
+                      <th>Sisa</th>
+                      <th>Keterangan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="stock-log-body"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- Store & Quota Settings -->
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Profil Pangkalan &amp; Aturan Kuota</h2>
+                  <p class="card-sub">Perubahan langsung berlaku untuk transaksi dan struk berikutnya.</p>
+                </div>
+              </div>
+
+              <form id="form-settings" class="stack-form">
+                <div class="field">
+                  <label for="set-store-name">Nama Pangkalan</label>
+                  <input type="text" id="set-store-name" class="input" required />
+                </div>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="set-store-reg">Kode / No. Reg Pangkalan (Opsional)</label>
+                    <input type="text" id="set-store-reg" class="input" placeholder="Misal: PKL-001" />
+                  </div>
+                  <div class="field">
+                    <label for="set-store-phone">No. HP / WhatsApp</label>
+                    <input type="text" id="set-store-phone" class="input" placeholder="08xxxxxxxxxx" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="set-store-address">Alamat Pangkalan</label>
+                  <textarea id="set-store-address" class="input" rows="2"></textarea>
+                </div>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="set-price">Harga Jual per Tabung (Rp)</label>
+                    <input type="number" id="set-price" class="input" min="1000" step="100" required />
+                  </div>
+                  <div class="field">
+                    <label for="set-min-stock">Ambang Stok Menipis</label>
+                    <input type="number" id="set-min-stock" class="input" min="1" step="1" required />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label>Mode Reset Kuota Mingguan (1 Tabung / KK)</label>
+                  <div class="radio-cards">
+                    <label class="radio-card">
+                      <input type="radio" name="quotaMode" value="rolling7" />
+                      <div>
+                        <strong>Rolling 7 Hari</strong>
+                        <small>Kuota kembali tepat 7 &times; 24 jam setelah tanggal &amp; jam pembelian terakhir KK tersebut.</small>
+                      </div>
+                    </label>
+                    <label class="radio-card">
+                      <input type="radio" name="quotaMode" value="monday_reset" />
+                      <div>
+                        <strong>Reset Setiap Hari Senin (00:00)</strong>
+                        <small>Setiap KK boleh beli 1 tabung dalam siklus minggu kalender Senin s.d. Minggu.</small>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="set-receipt-footer">Pesan Kaki Struk</label>
+                  <input type="text" id="set-receipt-footer" class="input" placeholder="Terima kasih. Gas bersubsidi khusus warga berhak." />
+                </div>
+
+                <label class="check-row">
+                  <input type="checkbox" id="set-mask-id" />
+                  <span>Samarkan sebagian digit NIK &amp; No. KK di struk cetak (misal: <code>337401******0001</code>)</span>
+                </label>
+
+                <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+              </form>
+            </article>
+          </div>
+
+          <!-- Data Management & Future Cloud Info -->
+          <article class="card mt-16">
+            <div class="card-head wrap-mobile">
+              <div>
+                <h2 class="card-title">Penyimpanan Data, Cadangan &amp; Simulasi</h2>
+                <p class="card-sub">Data tersimpan di <code>localStorage</code> browser ini (<span id="storage-usage-text">0 KB</span>). Aman untuk hosting statis GitHub Pages tanpa membocorkan kredensial database.</p>
+              </div>
+              <div class="btn-group wrap">
+                <button id="btn-set-backup" class="btn btn-outline btn-sm" type="button">Backup JSON</button>
+                <button id="btn-set-restore" class="btn btn-outline btn-sm" type="button">Restore JSON</button>
+                <button id="btn-set-demo" class="btn btn-outline btn-sm" type="button">Muat Data Contoh</button>
+                <button id="btn-set-reset" class="btn btn-danger-outline btn-sm" type="button">Hapus Semua Data</button>
+              </div>
+            </div>
+            <details class="info-details">
+              <summary>Catatan migrasi ke Firebase Firestore (untuk multi-perangkat nanti)</summary>
+              <p>Saat ini aplikasi menggunakan adapter <code>window.LPGStorage</code> di file <code>js/storage.js</code> berbasis <code>localStorage</code> agar siap langsung dijalankan di GitHub Pages. Untuk sinkronisasi real-time antar HP/komputer di masa depan, salin <code>firebase-config.example.js</code> menjadi <code>firebase-config.js</code> (sudah otomatis diabaikan oleh <code>.gitignore</code>) lalu sambungkan metode baca/tulis pada <code>js/storage.js</code> sesuai panduan di <code>README.md</code>.</p>
+            </details>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Restore JSON -->
+  <input type="file" id="restore-file-input" accept="application/json,.json" hidden />
+
+  <!-- MODAL: TAMBAH / EDIT KK -->
+  <div id="modal-kk" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-kk-title">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <h2 id="modal-kk-title">Tambah Kartu Keluarga Baru</h2>
+        <button type="button" class="icon-btn" data-close-modal="modal-kk" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="form-kk" class="modal-body stack-form" novalidate>
+        <input type="hidden" id="kk-edit-original" value="" />
+        <div class="form-row-2">
+          <div class="field">
+            <label for="kk-no">Nomor KK (16 digit) <span class="req">*</span></label>
+            <input type="text" id="kk-no" class="input mono" inputmode="numeric" maxlength="16" placeholder="337401xxxxxxxxxx" required />
+            <small class="hint" id="kk-no-count">0 / 16 digit</small>
+          </div>
+          <div class="field">
+            <label for="kk-kepala">Nama Kepala Keluarga <span class="req">*</span></label>
+            <input type="text" id="kk-kepala" class="input" placeholder="Sesuai dokumen KK" required />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="kk-phone">No. HP / WhatsApp (Opsional)</label>
+            <input type="text" id="kk-phone" class="input" inputmode="tel" placeholder="08xxxxxxxxxx" />
+          </div>
+          <div class="field">
+            <label for="kk-alamat">Alamat / RT-RW</label>
+            <input type="text" id="kk-alamat" class="input" placeholder="Jl. ... RT 01/RW 02" />
+          </div>
+        </div>
+
+        <div class="members-header">
+          <div>
+            <h3>Daftar Anggota di Dalam KK (NIK)</h3>
+            <small>Minimal 1 anggota. Semua NIK di sini berbagi <strong>1 kuota tabung/minggu</strong>.</small>
+          </div>
+          <button type="button" id="btn-add-member-row" class="btn btn-outline btn-sm">+ Tambah Anggota</button>
+        </div>
+        <div id="kk-members-list" class="members-list"></div>
+        <div id="kk-form-error" class="alert-inline alert-danger" hidden></div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" data-close-modal="modal-kk">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Data KK</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: STRUK DIGITAL -->
+  <div id="modal-struk" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-struk-title">
+    <div class="modal modal-sm">
+      <div class="modal-head no-print">
+        <h2 id="modal-struk-title">Struk Transaksi Digital</h2>
+        <button type="button" class="icon-btn" data-close-modal="modal-struk" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="receiptPrintArea" class="receipt-paper"></div>
+      </div>
+      <div class="modal-foot no-print wrap">
+        <button type="button" id="btn-copy-wa" class="btn btn-outline btn-sm">Salin Teks WA</button>
+        <button type="button" id="btn-print-struk" class="btn btn-primary btn-sm">Cetak Struk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VOID TRANSAKSI -->
+  <div id="modal-void" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-void-title">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h2 id="modal-void-title">Batalkan Transaksi (Void)</h2>
+        <button type="button" class="icon-btn" data-close-modal="modal-void" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="form-void" class="modal-body stack-form">
+        <input type="hidden" id="void-tx-id" value="" />
+        <p id="void-tx-summary" class="muted-text"></p>
+        <div class="alert-inline alert-warning">
+          Membatalkan transaksi akan mengembalikan <strong>+1 tabung</strong> ke stok dan <strong>membuka kembali kuota KK</strong> minggu ini.
+        </div>
+        <div class="field">
+          <label for="void-reason">Alasan Pembatalan</label>
+          <input type="text" id="void-reason" class="input" placeholder="Contoh: Salah pilih pembeli / batal bayar" required />
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" data-close-modal="modal-void">Kembali</button>
+          <button type="submit" class="btn btn-danger">Ya, Batalkan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: KONFIRMASI UMUM -->
+  <div id="modal-confirm" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h2 id="modal-confirm-title">Konfirmasi</h2>
+        <button type="button" class="icon-btn" data-close-modal="modal-confirm" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-confirm-msg" class="muted-text"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" data-close-modal="modal-confirm">Batal</button>
+        <button type="button" id="modal-confirm-ok" class="btn btn-primary">Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PREVIEW RESTORE JSON -->
+  <div id="modal-restore" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-restore-title">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h2 id="modal-restore-title">Konfirmasi Restore Data</h2>
+        <button type="button" class="icon-btn" data-close-modal="modal-restore" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body stack-form">
+        <div class="alert-inline alert-warning">
+          Data di browser saat ini akan <strong>diganti sepenuhnya</strong> dengan isi file backup berikut.
+        </div>
+        <div id="restore-preview-summary" class="side-stat-list"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" data-close-modal="modal-restore">Batal</button>
+        <button type="button" id="btn-confirm-restore" class="btn btn-primary">Restore Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts (classic script tags agar jalan baik di GitHub Pages maupun file:// lokal) -->
+  <script src="./js/storage.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
